@@ -237,13 +237,23 @@ test('privacy amplification rejects an empty raw key', async () => {
 // up to the next multiple of 1/256: a selected 0.2% actually flipped bits at
 // 1/256 ≈ 0.39%, nearly double. On a clean no-Eve channel every sacrificed-bit
 // error IS a noise flip, so the sampled QBER measures the applied rate
-// directly. Aggregated over 30 runs (~30,000 sacrificed bits) the old code
-// lands near 0.39% and the fix near 0.2%; the 0.28% cutoff separates the two
-// by ~3 sigma each way.
+// directly.
+//
+// THE SAMPLE IS SIZED FROM THE MEASURED SPREAD, NOT PICKED TO LOOK GENEROUS.
+// This ran 30 runs (~29,900 sacrificed bits) against a 0.28% cutoff, which
+// measurement put only 3.36 sd above the true mean -- about a 1-in-2500 false
+// failure per run, and on 2026-11-30 it duly failed in CI at 0.294% with the
+// code correct. 40 local trials of that version: mean 0.001923, sd 0.000261.
+// At 120 runs (~119,800 bits) the spread falls to sd 0.000107 (25 trials,
+// mean 0.001992, range 0.001737-0.002185), so the bounds below sit 6.6 sd
+// above and 7.9 sd below the mean. They stay decisive against the bug they
+// exist to catch: 1/256 = 0.00390625 is 6.7 sd ABOVE the upper bound, so the
+// old code fails this test as surely as the fixed code passes it. Both
+// numbers are quoted because a one-sided margin is only half an argument.
 test('a 0.2% noise rate flips ~0.2% of bits, not the next 1/256 step up', async () => {
   let errors = 0;
   let sacrificed = 0;
-  for (let i = 0; i < 30; i += 1) {
+  for (let i = 0; i < 120; i += 1) {
     // Threshold 1 so the run is never aborted by its own noise.
     const r = await runBB84(N, false, 0.002, 1, 0.5);
     assert.ok(r.qber !== null);
@@ -251,8 +261,8 @@ test('a 0.2% noise rate flips ~0.2% of bits, not the next 1/256 step up', async 
     sacrificed += r.sacrificedBits;
   }
   const rate = errors / sacrificed;
-  assert.ok(rate < 0.0028, `noise rate ${rate} shows the old 1/256 rounding bias`);
-  assert.ok(rate > 0.0008, `noise rate ${rate} is implausibly low for 0.2%`);
+  assert.ok(rate < 0.0027, `noise rate ${rate} shows the old 1/256 rounding bias`);
+  assert.ok(rate > 0.00114, `noise rate ${rate} is implausibly low for 0.2%`);
 });
 
 test('privacy amplification stays deterministic for the same input', async () => {
