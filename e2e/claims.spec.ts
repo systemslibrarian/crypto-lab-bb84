@@ -119,18 +119,19 @@ test('a clean run headline is the QBER the page itself computed', async ({ page 
 
 test('a clean channel really round-trips the message the user typed', async ({ page }) => {
   await openStill(page);
-  const message = 'round trip proof 42';
+  const message = '\uFEFFLibrary café 🔐';
   await page.fill('#msg-input', message);
   await runProtocol(page, { eve: false, photons: 256, noise: 0, threshold: 11 });
 
   await expect(page.locator('#step-6')).toHaveClass(/\bdone\b/);
   await expect(page.locator('#step-6')).not.toHaveClass(/error-step/);
 
-  const step6 = await textOf(page, '#step-6-body');
+  const exactStep6 = (await page.locator('#step-6-body').textContent()) ?? '';
   // The plaintext asserted here is the one Bob's key produced, not a literal
   // baked into the page: it round-trips whatever the input field held.
-  expect(step6).toContain(`✓ Bob decrypted Alice's ciphertext: "${message}"`);
-  expect(step6).toContain(`Message: "${message}"`);
+  expect(exactStep6).toContain(`✓ Bob decrypted Alice's ciphertext: "${message}"`);
+  expect(exactStep6).toContain(`Message: "${message}"`);
+  const step6 = await textOf(page, '#step-6-body');
 
   // Alice encrypts with her key and Bob decrypts with his, so a successful
   // round trip is only meaningful if the two printed keys are in fact equal.

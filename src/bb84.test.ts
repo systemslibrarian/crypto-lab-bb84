@@ -85,7 +85,7 @@ test('privacy amplification expands past one digest without repeating blocks', a
 test('AES-256-GCM round-trips a message under the derived key', async () => {
   const r = await runBB84(N, false, 0, 0.11, 0.5);
   assertAccepted(r);
-  const msg = 'So whether you eat or drink — BB84 🔐';
+  const msg = '\uFEFFSo whether you eat or drink — BB84 🔐';
   const enc = await encryptWithBB84Key(r.finalKey, msg);
   const dec = await decryptWithBB84Key(r.finalKey, enc.ciphertext, enc.iv);
   assert.equal(dec, msg);

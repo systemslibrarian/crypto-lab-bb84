@@ -78,5 +78,5 @@ export async function decryptWithBB84Key(
     ciphertextBytes.buffer as ArrayBuffer
   );
 
-  return new TextDecoder().decode(decrypted);
+  return new TextDecoder('utf-8', { ignoreBOM: true }).decode(decrypted);
 }

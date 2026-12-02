@@ -8,6 +8,10 @@ The main run deliberately leaves out **information reconciliation** (error corre
 
 ## When to Use It
 
+The animation represents individual photons. Practical decoy-state BB84 can use
+weak coherent laser pulses at different intensities and photon detectors. See
+[Ma et al., *Practical decoy state for quantum key distribution*, §II](https://doi.org/10.1103/PhysRevA.72.012326).
+
 - **Understanding QKD vs. post-quantum cryptography** — QKD can make information-theoretic secrecy claims under a specified security proof, while ML-KEM/ML-DSA rely on computational assumptions; the browser simulation itself proves neither claim
 - **Teaching no-cloning and measurement disturbance** — no universal perfect copier can duplicate every arbitrary unknown quantum state. This does not rule out approximate cloning, entangling interactions or storage. This lab's *intercept-resend* Eve measures in a guessed basis; a wrong guess can disturb Bob's result
 - **Seeing QBER-based eavesdropper detection** — run with and without Eve to compare error rates directly
