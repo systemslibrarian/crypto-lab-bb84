@@ -338,16 +338,21 @@
             </svg>
           </div>
 
+          <p>Quantum computers already exist. The comparison below assumes a much larger,
+            fault-tolerant machine capable of threatening deployed public-key systems.
+            That threshold is called <strong>Q-Day</strong>. Sending quantum states in BB84
+            and running a long calculation on such a machine are different tasks.</p>
+
           <!-- Comparison table -->
           <table class="comparison-table">
-            <caption class="sr-only">How a large quantum computer affects common cryptographic schemes compared with BB84.</caption>
+            <caption class="sr-only">How a large, fault-tolerant quantum computer could affect common cryptographic schemes compared with BB84.</caption>
             <thead>
-              <tr><th scope="col">Security Type</th><th scope="col">Basis</th><th scope="col">Quantum computer breaks it?</th></tr>
+              <tr><th scope="col">Security Type</th><th scope="col">Basis</th><th scope="col">Risk at Q-Day</th></tr>
             </thead>
             <tbody>
               <tr class="row-red"><th scope="row">RSA-2048</th><td>Factoring</td><td>YES — Shor's algorithm</td></tr>
               <tr class="row-red"><th scope="row">ECDSA P-256</th><td>Discrete log</td><td>YES — Shor's algorithm</td></tr>
-              <tr class="row-amber"><th scope="row">AES-256</th><td>Brute force</td><td>REDUCED — Grover (128-bit eff.)</td></tr>
+              <tr class="row-amber"><th scope="row">AES-256</th><td>Brute force</td><td>Different risk — idealized search speedup</td></tr>
               <tr class="row-green"><th scope="row">ML-KEM (Kyber)</th><td>Lattice</td><td>BELIEVED NO — unproven</td></tr>
               <tr class="row-cyan"><th scope="row">BB84 QKD</th><td>Physics</td><td>NO — information-theoretic*</td></tr>
             </tbody>
