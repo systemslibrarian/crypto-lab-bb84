@@ -82,3 +82,13 @@ npm run build    # type-check and produce a production build
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **BB84 journal edition.** Charles H. Bennett, Gilles Brassard. Quantum cryptography: Public key distribution and coin tossing. Theoretical Computer Science 560, 2014, pp. 7-11. [doi:10.1016/j.tcs.2014.05.025](https://doi.org/10.1016/j.tcs.2014.05.025). The 2014 journal edition of Bennett and Brassard’s paper. This DOI identifies that edition, rather than the 1984 conference publication.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
