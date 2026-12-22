@@ -6,5 +6,29 @@
     "checkedUtc": "2026-12-21",
     "label": "BB84 journal edition",
     "note": "The 2014 journal edition of Bennett and Brassard’s paper. This DOI identifies that edition, rather than the 1984 conference publication."
+  },
+  {
+    "label": "Entanglement-based QKD comparison",
+    "citation": "Artur K. Ekert. Quantum cryptography based on Bell’s theorem. Physical Review Letters 67, pp. 661–663, 1991.",
+    "doi": "10.1103/PhysRevLett.67.661",
+    "catalogId": "CL30891",
+    "checkedUtc": "2026-12-22",
+    "note": "Ekert’s original entanglement-based QKD construction is a comparison to BB84’s prepare-and-measure design. It is a different protocol, not a proof of this simulator’s implementation."
+  },
+  {
+    "label": "Two-state QKD comparison",
+    "citation": "Charles H. Bennett. Quantum cryptography using any two nonorthogonal states. Physical Review Letters 68, pp. 3121–3124, 1992.",
+    "doi": "10.1103/PhysRevLett.68.3121",
+    "catalogId": "CL31161",
+    "checkedUtc": "2026-12-22",
+    "note": "The original B92 construction is the two-state QKD comparison named in the lab’s protocol-family context. It is distinct from BB84’s four-state preparation and sifting."
+  },
+  {
+    "label": "BB84 security-proof model",
+    "citation": "Peter W. Shor, John Preskill. Simple Proof of Security of the BB84 Quantum Key Distribution Protocol. Physical Review Letters 85, pp. 441–444, 2000.",
+    "doi": "10.1103/PhysRevLett.85.441",
+    "catalogId": "ARX-quant-ph-0003004v2",
+    "checkedUtc": "2026-12-22",
+    "note": "A primary security proof for BB84 under its stated authenticated-channel and postprocessing model. The simulator’s illustrative SHA-256 derivation does not implement or inherit the complete proof’s postprocessing guarantees."
   }
 ]
