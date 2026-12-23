@@ -134,6 +134,9 @@
     else dedupeBanner();
   })();
 </script>
+    <!-- One content column: <main> (the lab), then Further reading, Related demos and the verse,
+         outside <main> and after it, with the same left and right edges. -->
+    <div class="page-column">
     <main id="app" role="main" tabindex="-1" aria-label="BB84 Quantum Key Distribution simulator">
       <header class="cl-hero">
         <div class="cl-hero-main">
@@ -148,8 +151,21 @@
         </aside>
       </header>
       <div class="sim-banner" role="status">SIMULATED — This demo models selected BB84 steps classically. No photons or quantum states are produced; no finite-key QKD security proof is computed.</div>
+      <!-- The exhibit strip: one jump link per exhibit, in page order. The number is
+           aria-hidden, so a screen reader names each link by its title alone. -->
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#exhibit-channel"><span class="exhibit-strip-num" aria-hidden="true">01</span> Quantum channel</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-sifting"><span class="exhibit-strip-num" aria-hidden="true">02</span> Sifting</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-minimap"><span class="exhibit-strip-num" aria-hidden="true">03</span> All photons at a glance</a></li>
+          <li><a class="exhibit-strip-item" href="#panel-steps"><span class="exhibit-strip-num" aria-hidden="true">04</span> BB84 protocol</a></li>
+          <li><a class="exhibit-strip-item" href="#panel-security"><span class="exhibit-strip-num" aria-hidden="true">05</span> Security analysis</a></li>
+          <li><a class="exhibit-strip-item" href="#panel-postprocess"><span class="exhibit-strip-num" aria-hidden="true">06</span> Try public post-processing</a></li>
+          <li><a class="exhibit-strip-item" href="#panel-ordering"><span class="exhibit-strip-num" aria-hidden="true">07</span> When are bases announced?</a></li>
+        </ol>
+      </nav>
       <!-- Controls -->
-      <div class="controls" role="toolbar" aria-label="Simulation controls">
+      <div class="controls" id="exhibit-channel" role="toolbar" aria-label="Simulation controls">
         <button id="btn-run-clean" class="btn-alice">▶ Run Without Eve</button>
         <button id="btn-run-eve" class="btn-eve">▶ Run With Eve</button>
         <button id="btn-reset" class="btn-reset">Reset</button>
@@ -249,7 +265,7 @@
            show Alice's bit, Alice's basis, Bob's (independent, random) basis,
            and the keep/discard outcome. Keep when bases match; discard when they
            differ — this is the origin of the ~50% survival rate. -->
-      <div class="sift-block">
+      <div class="sift-block" id="exhibit-sifting">
         <div class="sift-caption">
           <h2 class="sift-title">Sifting — keep the photon only when the bases match</h2>
           <p class="sift-note" id="sift-sample-note">Showing a sample of photons. Bob picks his basis independently and at random, with no knowledge of Alice's — so bases agree about half the time.</p>
@@ -272,7 +288,7 @@
       <!-- Minimap: one colored tick per sifted/discarded/error outcome across ALL
            N photons, so the sampled detail views and the aggregate counters
            visibly reconcile. -->
-      <div class="minimap-block">
+      <div class="minimap-block" id="exhibit-minimap">
         <div class="minimap-caption">
           <span class="minimap-title" id="minimap-title">All photons at a glance</span>
           <span class="minimap-key">
@@ -486,9 +502,9 @@ Asia:   Metropolitan networks in South Korea, Japan, Singapore</div>
 <!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer">
-      <p class="footer-links">Related demos: <a href="https://systemslibrarian.github.io/crypto-lab-e91/" target="_blank" rel="noopener noreferrer">entanglement-based QKD with a CHSH/Bell test</a> · <a href="https://systemslibrarian.github.io/crypto-lab-shor/" target="_blank" rel="noopener noreferrer">the quantum algorithm that motivates post-quantum migration</a> · <a href="https://systemslibrarian.github.io/crypto-lab-key-exchange/" target="_blank" rel="noopener noreferrer">classical Diffie–Hellman/ECDH and ML-KEM key agreement</a> · <a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/" target="_blank" rel="noopener noreferrer">ML-KEM, the computational post-quantum KEM</a></p>
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

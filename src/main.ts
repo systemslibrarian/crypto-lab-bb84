@@ -3,6 +3,7 @@ import { runBB84 } from './bb84';
 import type { BB84Accepted, Photon } from './bb84';
 import { encryptWithBB84Key, decryptWithBB84Key } from './encrypt';
 import { orderingExperiment, postprocessTeachingRun } from './teaching';
+import { mountExhibitStrip } from './exhibit-strip';
 
 // ── DOM refs ───────────────────────────────────────────────
 function $<T extends Element>(id: string): T {
@@ -961,3 +962,5 @@ function showOrdering(order: 'receipt-first' | 'bases-first'): void {
 
 btnReceiptFirst.addEventListener('click', () => showOrdering('receipt-first'));
 btnBasesFirst.addEventListener('click', () => showOrdering('bases-first'));
+
+mountExhibitStrip();
