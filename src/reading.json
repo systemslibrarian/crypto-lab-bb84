@@ -8,6 +8,14 @@
     "note": "The 2014 journal edition of Bennett and Brassard’s paper. This DOI identifies that edition, rather than the 1984 conference publication."
   },
   {
+    "label": "Intercept-resend attacks on BB84",
+    "citation": "Marcos Curty, Norbert Lütkenhaus. Intercept-resend attacks in the Bennett-Brassard 1984 quantum-key-distribution protocol with weak coherent pulses. Physical Review A 71, 062301, 2005.",
+    "doi": "10.1103/PhysRevA.71.062301",
+    "catalogId": "ARX-quant-ph-0411041v3",
+    "checkedUtc": "2026-12-23",
+    "note": "Studies intercept-resend attacks, the attack this lab’s Eve runs, against BB84 sent with weak laser pulses, and uses them to bound the error rate and signal loss that any future security proof or protocol could tolerate."
+  },
+  {
     "label": "Entanglement-based QKD comparison",
     "citation": "Artur K. Ekert. Quantum cryptography based on Bell’s theorem. Physical Review Letters 67, pp. 661–663, 1991.",
     "doi": "10.1103/PhysRevLett.67.661",
@@ -30,5 +38,29 @@
     "catalogId": "ARX-quant-ph-0003004v2",
     "checkedUtc": "2026-12-22",
     "note": "A primary security proof for BB84 under its stated authenticated-channel and postprocessing model. The simulator’s illustrative SHA-256 derivation does not implement or inherit the complete proof’s postprocessing guarantees."
+  },
+  {
+    "label": "Privacy amplification",
+    "citation": "Charles H. Bennett, Gilles Brassard, Claude Crépeau, Ueli M. Maurer. Generalized privacy amplification. IEEE Transactions on Information Theory 41(6), pp. 1915–1923, 1995.",
+    "doi": "10.1109/18.476316",
+    "catalogId": "TP062",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows how two parties distil a secret key, over a public channel, from shared bits that an eavesdropper partly knows: the step that this lab’s SHA-256 derivation only stands in for and that the optional post-processing experiment illustrates with a public Toeplitz seed."
+  },
+  {
+    "label": "Photon-number-splitting attack",
+    "citation": "Norbert Lütkenhaus, Mika Jahma. Quantum key distribution with realistic states: photon-number statistics in the photon-number splitting attack. New Journal of Physics 4, 44, 2002.",
+    "doi": "10.1088/1367-2630/4/1/344",
+    "catalogId": "ARX-quant-ph-0112147v1",
+    "checkedUtc": "2026-12-23",
+    "note": "Names the photon-number-splitting attack on weak laser pulses as an eavesdropper’s most powerful tool against practical BB84, and extends it so that the photon counts Bob sees keep the statistics of an honest lossy channel. This lab’s animation sends ideal single photons, so it does not show this attack."
+  },
+  {
+    "label": "Detector-blinding attack",
+    "citation": "Lars Lydersen, Carlos Wiechers, Christoffer Wittmann, Dominique Elser, Johannes Skaar, Vadim Makarov. Thermal blinding of gated detectors in quantum cryptography. Optics Express 18(26), 27938, 2010.",
+    "doi": "10.1364/OE.18.027938",
+    "catalogId": "CL30776",
+    "checkedUtc": "2026-12-23",
+    "note": "Blinds the photodiode detectors of a commercial QKD system by heating them with bright light and then triggers them at will, the kind of implementation attack that can read the key without raising the QBER this lab uses to detect Eve."
   }
 ]

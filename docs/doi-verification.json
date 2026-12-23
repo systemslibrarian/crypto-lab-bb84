@@ -79,6 +79,88 @@
       "editionNote": "Published 2000 PRL security-proof article associated with catalog arXiv record quant-ph/0003004v2. No arXiv/journal file-equivalence claim.",
       "catalogRowAtCheck": 28592,
       "catalogIdentityStatus": "Catalog identifies the arXiv BB84 security-proof work and records its published PRL DOI. Reading uses the 2000 journal article; arXiv-version and journal PDF byte equivalence is not asserted."
+    },
+    {
+      "doi": "10.1103/PhysRevA.71.062301",
+      "title": "Intercept-resend attacks in the Bennett-Brassard 1984 quantum-key-distribution protocol with weak coherent pulses",
+      "authors": [
+        "Marcos Curty",
+        "Norbert Lütkenhaus"
+      ],
+      "year": 2005,
+      "venue": "Physical Review A",
+      "publisher": "American Physical Society",
+      "citation": "Marcos Curty, Norbert Lütkenhaus. Intercept-resend attacks in the Bennett-Brassard 1984 quantum-key-distribution protocol with weak coherent pulses. Physical Review A 71, 062301, 2005.",
+      "catalogId": "ARX-quant-ph-0411041v3",
+      "catalogYearAtCheck": 2005,
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1103/PhysRevA.71.062301",
+      "volume": "71",
+      "articleNumber": "062301",
+      "catalogIdentityStatus": "Catalog arXiv record quant-ph/0411041v3 carries this published Physical Review A DOI; title, year and first author match OpenAlex."
+    },
+    {
+      "doi": "10.1109/18.476316",
+      "title": "Generalized privacy amplification",
+      "authors": [
+        "Charles H. Bennett",
+        "Gilles Brassard",
+        "Claude Crépeau",
+        "Ueli M. Maurer"
+      ],
+      "year": 1995,
+      "venue": "IEEE Transactions on Information Theory",
+      "publisher": "Institute of Electrical and Electronics Engineers",
+      "citation": "Charles H. Bennett, Gilles Brassard, Claude Crépeau, Ueli M. Maurer. Generalized privacy amplification. IEEE Transactions on Information Theory 41(6), pp. 1915–1923, 1995.",
+      "catalogId": "TP062",
+      "catalogYearAtCheck": 1995,
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/18.476316",
+      "volume": "41",
+      "issue": "6",
+      "pages": "1915–1923"
+    },
+    {
+      "doi": "10.1088/1367-2630/4/1/344",
+      "title": "Quantum key distribution with realistic states: photon-number statistics in the photon-number splitting attack",
+      "authors": [
+        "Norbert Lütkenhaus",
+        "Mika Jahma"
+      ],
+      "year": 2002,
+      "venue": "New Journal of Physics",
+      "publisher": "IOP Publishing",
+      "citation": "Norbert Lütkenhaus, Mika Jahma. Quantum key distribution with realistic states: photon-number statistics in the photon-number splitting attack. New Journal of Physics 4, 44, 2002.",
+      "catalogId": "ARX-quant-ph-0112147v1",
+      "catalogYearAtCheck": 2001,
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1088/1367-2630/4/1/344",
+      "volume": "4",
+      "articleNumber": "44",
+      "editionNote": "The catalog row is the arXiv record quant-ph/0112147v1 (posted 2001) and carries this DOI; the New Journal of Physics article was published in 2002, the year cited. Title and first author match OpenAlex."
+    },
+    {
+      "doi": "10.1364/OE.18.027938",
+      "title": "Thermal blinding of gated detectors in quantum cryptography",
+      "authors": [
+        "Lars Lydersen",
+        "Carlos Wiechers",
+        "Christoffer Wittmann",
+        "Dominique Elser",
+        "Johannes Skaar",
+        "Vadim Makarov"
+      ],
+      "year": 2010,
+      "venue": "Optics Express",
+      "publisher": "Optica Publishing Group",
+      "citation": "Lars Lydersen, Carlos Wiechers, Christoffer Wittmann, Dominique Elser, Johannes Skaar, Vadim Makarov. Thermal blinding of gated detectors in quantum cryptography. Optics Express 18(26), 27938, 2010.",
+      "catalogId": "CL30776",
+      "catalogYearAtCheck": 2010,
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1364/OE.18.027938",
+      "volume": "18",
+      "issue": "26",
+      "firstPage": "27938"
     }
   ],
   "catalogSelection": {

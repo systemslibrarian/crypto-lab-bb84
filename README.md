@@ -70,13 +70,6 @@ npm test         # run the protocol + crypto unit tests
 npm run build    # type-check and produce a production build
 ```
 
-## Related Demos
-
-- [crypto-lab-e91](https://systemslibrarian.github.io/crypto-lab-e91/) — entanglement-based QKD with a CHSH/Bell test.
-- [crypto-lab-shor](https://systemslibrarian.github.io/crypto-lab-shor/) — the quantum algorithm that motivates post-quantum migration.
-- [crypto-lab-key-exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) — classical Diffie–Hellman/ECDH and ML-KEM key agreement.
-- [crypto-lab-kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) — ML-KEM, the computational post-quantum KEM.
-
 ---
 
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
@@ -87,11 +80,29 @@ npm run build    # type-check and produce a production build
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **BB84 journal edition.** Charles H. Bennett, Gilles Brassard. Quantum cryptography: Public key distribution and coin tossing. Theoretical Computer Science 560, 2014, pp. 7-11. [doi:10.1016/j.tcs.2014.05.025](https://doi.org/10.1016/j.tcs.2014.05.025). The 2014 journal edition of Bennett and Brassard’s paper. This DOI identifies that edition, rather than the 1984 conference publication.
+- **Intercept-resend attacks on BB84.** Marcos Curty, Norbert Lütkenhaus. Intercept-resend attacks in the Bennett-Brassard 1984 quantum-key-distribution protocol with weak coherent pulses. Physical Review A 71, 062301, 2005. [doi:10.1103/PhysRevA.71.062301](https://doi.org/10.1103/PhysRevA.71.062301). Studies intercept-resend attacks, the attack this lab’s Eve runs, against BB84 sent with weak laser pulses, and uses them to bound the error rate and signal loss that any future security proof or protocol could tolerate.
 - **Entanglement-based QKD comparison.** Artur K. Ekert. Quantum cryptography based on Bell’s theorem. Physical Review Letters 67, pp. 661–663, 1991. [doi:10.1103/PhysRevLett.67.661](https://doi.org/10.1103/PhysRevLett.67.661). Ekert’s original entanglement-based QKD construction is a comparison to BB84’s prepare-and-measure design. It is a different protocol, not a proof of this simulator’s implementation.
 - **Two-state QKD comparison.** Charles H. Bennett. Quantum cryptography using any two nonorthogonal states. Physical Review Letters 68, pp. 3121–3124, 1992. [doi:10.1103/PhysRevLett.68.3121](https://doi.org/10.1103/PhysRevLett.68.3121). The original B92 construction is the two-state QKD comparison named in the lab’s protocol-family context. It is distinct from BB84’s four-state preparation and sifting.
 - **BB84 security-proof model.** Peter W. Shor, John Preskill. Simple Proof of Security of the BB84 Quantum Key Distribution Protocol. Physical Review Letters 85, pp. 441–444, 2000. [doi:10.1103/PhysRevLett.85.441](https://doi.org/10.1103/PhysRevLett.85.441). A primary security proof for BB84 under its stated authenticated-channel and postprocessing model. The simulator’s illustrative SHA-256 derivation does not implement or inherit the complete proof’s postprocessing guarantees.
+- **Privacy amplification.** Charles H. Bennett, Gilles Brassard, Claude Crépeau, Ueli M. Maurer. Generalized privacy amplification. IEEE Transactions on Information Theory 41(6), pp. 1915–1923, 1995. [doi:10.1109/18.476316](https://doi.org/10.1109/18.476316). Shows how two parties distil a secret key, over a public channel, from shared bits that an eavesdropper partly knows: the step that this lab’s SHA-256 derivation only stands in for and that the optional post-processing experiment illustrates with a public Toeplitz seed.
+- **Photon-number-splitting attack.** Norbert Lütkenhaus, Mika Jahma. Quantum key distribution with realistic states: photon-number statistics in the photon-number splitting attack. New Journal of Physics 4, 44, 2002. [doi:10.1088/1367-2630/4/1/344](https://doi.org/10.1088/1367-2630/4/1/344). Names the photon-number-splitting attack on weak laser pulses as an eavesdropper’s most powerful tool against practical BB84, and extends it so that the photon counts Bob sees keep the statistics of an honest lossy channel. This lab’s animation sends ideal single photons, so it does not show this attack.
+- **Detector-blinding attack.** Lars Lydersen, Carlos Wiechers, Christoffer Wittmann, Dominique Elser, Johannes Skaar, Vadim Makarov. Thermal blinding of gated detectors in quantum cryptography. Optics Express 18(26), 27938, 2010. [doi:10.1364/OE.18.027938](https://doi.org/10.1364/OE.18.027938). Blinds the photodiode detectors of a commercial QKD system by heating them with bright light and then triggers them at will, the kind of implementation attack that can read the key without raising the QBER this lab uses to detect Eve.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [E91](https://systemslibrarian.github.io/crypto-lab-e91/)
+- [Quantum Entropy](https://systemslibrarian.github.io/crypto-lab-quantum-entropy/)
+- [Shor](https://systemslibrarian.github.io/crypto-lab-shor/)
+- [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/)
+- [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
