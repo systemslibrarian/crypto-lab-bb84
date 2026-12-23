@@ -53,7 +53,7 @@
     "doi": "10.1088/1367-2630/4/1/344",
     "catalogId": "ARX-quant-ph-0112147v1",
     "checkedUtc": "2026-12-23",
-    "note": "Names the photon-number-splitting attack on weak laser pulses as an eavesdropper’s most powerful tool against practical BB84, and extends it so that the photon counts Bob sees keep the statistics of an honest lossy channel. This lab’s animation sends ideal single photons, so it does not show this attack."
+    "note": "Names the photon-number-splitting attack on weak laser pulses as an eavesdropper’s most powerful tool against practical BB84, and shows that, in the relevant parameter regime, the attack can be extended to preserve the Poissonian photon-number distribution that the source and a lossy channel would produce. This lab’s animation sends ideal single photons, so it does not show this attack."
   },
   {
     "label": "Detector-blinding attack",
