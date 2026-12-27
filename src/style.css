@@ -1022,6 +1022,49 @@ body {
 #exhibit-channel, #exhibit-sifting, #exhibit-minimap,
 #panel-steps, #panel-security, #panel-postprocess, #panel-ordering { scroll-margin-top: 5.5rem; }
 
+/* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names;
+   they point at this lab's own colours. */
+.cl-hero + .challenge-callout { margin: 0 0 1.25rem; border: 1px solid var(--alice); background: var(--bg-panel); }
+.cl-hero + .challenge-callout a { color: var(--alice); font-weight: 700; }
+#challenge {
+  --student-accent: var(--alice);
+  --student-accent-hover: #7ae6ff;
+  --student-accent-ink: var(--bg);
+  --student-bg: var(--bg);
+  --student-bg-raised: #17172f;
+  --student-surface: var(--bg-panel);
+  --student-surface-2: var(--btn-bg);
+  --student-surface-3: #23234a;
+  --student-border: var(--border-strong);
+  --student-border-strong: #8a8ac8;
+  --student-text: var(--text);
+  --student-text-dim: #c8c8de;
+  --student-text-muted: #a8a8c6;
+  --student-neutral: #a8a8c6;
+  --student-neutral-bg: #17172f;
+  --student-ok: var(--safe);
+  --student-ok-bg: #0d2a20;
+  --student-ok-ink: var(--text);
+  --student-warning: var(--matched);
+  --student-warning-bg: #2b2710;
+  --student-alarm: var(--eve);
+  --student-alarm-bg: #331523;
+  --student-alarm-ink: var(--text);
+  --student-mono: ui-monospace, Menlo, Consolas, monospace;
+  --student-display: system-ui, Arial, sans-serif;
+  scroll-margin-top: 5rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-panel);
+}
+#challenge details { padding: .8rem 1rem; }
+#challenge #student-trace { max-height: 20rem; overflow-y: auto; }
+/* This lab removes the browser's margins everywhere. The panel's text needs them back. */
+:where(#challenge) :is(h3, h4, p, ul, ol, dl, pre) { margin: revert; }
+:where(#challenge) :is(ul, ol) { padding: revert; }
+
 /* ── The end of the page: Further reading, Related demos, the verse ── */
 #further-reading,
 .related-demos,

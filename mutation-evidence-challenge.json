@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-27T23:45:29.211Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "0731f803d49e7657ac4ea707d33df9b5d41e51e03d232e447bd334232efca1e7",
+  "baselineArtifactSha256": "6c046225ec61756797d9eba00a834f35f11b4e2fb040c834cd422308ed0832d8",
+  "restoredArtifactSha256": "6c046225ec61756797d9eba00a834f35f11b4e2fb040c834cd422308ed0832d8",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "a6fc8a6071842cf479750e907c800657c4c6bac05d3a444f5b73fd91a7aebf14",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/error-rate.ts",
+      "artifactSha256": "cf98558adce2c64133539b98e72755eb60f834058ad0b49a0fae30ae4c4811ab",
+      "failedTest": "asks for a close number and for the same decision, and refuses other items"
+    },
+    {
+      "name": "Eve is never on the line",
+      "file": "src/challenge/error-rate.ts",
+      "artifactSha256": "0fdfc67f71ed0603b177e974dc6adb970727f1afa55611d945227bf9039326a3",
+      "failedTest": "measures every run that was worked out by hand, photon by photon"
+    },
+    {
+      "name": "the channel adds no noise",
+      "file": "src/challenge/error-rate.ts",
+      "artifactSha256": "a747d9f752515b79e0dc2e1a2c81dae647a0394fbef8eaedc7b5ea00ce9eae30",
+      "failedTest": "measures every run that was worked out by hand, photon by photon"
+    },
+    {
+      "name": "only the photons that Eve took are counted",
+      "file": "src/challenge/error-rate.ts",
+      "artifactSha256": "eb0b5e2592b0eb2573f3c562c62097a2c3949e4ad1183da065bffb8708244b46",
+      "failedTest": "measures every run that was worked out by hand, photon by photon"
+    }
+  ],
+  "allKilled": true
+}

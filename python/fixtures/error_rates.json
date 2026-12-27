@@ -1,0 +1,27 @@
+{
+ "about": "Games with error rates worked out by hand: a quarter of Eve's share, combined with the noise so that two flips cancel. The page and the kit both have to reproduce them.",
+ "games": [
+  {
+   "threshold": 0.11,
+   "runs": [
+    {"eve_share": 1, "noise": 0, "rate": 0.25, "abort": true, "why": "Full interception without noise: 1/4."},
+    {"eve_share": 0, "noise": 0.08, "rate": 0.08, "abort": false, "why": "No Eve: only the noise is left."},
+    {"eve_share": 0.8, "noise": 0.1, "rate": 0.26, "abort": true, "why": "0.20 x 0.90 + 0.80 x 0.10 = 0.18 + 0.08."},
+    {"eve_share": 0.2, "noise": 0, "rate": 0.05, "abort": false, "why": "A fifth of the photons: 0.20 / 4. The threshold misses this Eve."},
+    {"eve_share": 0.5, "noise": 0.04, "rate": 0.155, "abort": true, "why": "0.125 x 0.96 + 0.875 x 0.04 = 0.12 + 0.035."},
+    {"eve_share": 0.2, "noise": 0.03, "rate": 0.077, "abort": false, "why": "0.05 x 0.97 + 0.95 x 0.03 = 0.0485 + 0.0285."}
+   ]
+  },
+  {
+   "threshold": 0.08,
+   "runs": [
+    {"eve_share": 0, "noise": 0, "rate": 0, "abort": false, "why": "Nothing disturbs the photons."},
+    {"eve_share": 0, "noise": 0.12, "rate": 0.12, "abort": true, "why": "Noise alone reaches the threshold. There is no Eve."},
+    {"eve_share": 1, "noise": 0.12, "rate": 0.31, "abort": true, "why": "0.25 x 0.88 + 0.75 x 0.12 = 0.22 + 0.09."},
+    {"eve_share": 0.04, "noise": 0.02, "rate": 0.0296, "abort": false, "why": "0.01 x 0.98 + 0.99 x 0.02 = 0.0098 + 0.0198."},
+    {"eve_share": 0.4, "noise": 0.05, "rate": 0.14, "abort": true, "why": "0.10 x 0.95 + 0.90 x 0.05 = 0.095 + 0.045."},
+    {"eve_share": 0.08, "noise": 0.03, "rate": 0.0488, "abort": false, "why": "0.02 x 0.97 + 0.98 x 0.03 = 0.0194 + 0.0294."}
+   ]
+  }
+ ]
+}

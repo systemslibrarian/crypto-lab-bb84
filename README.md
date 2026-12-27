@@ -36,12 +36,37 @@ To make the protocol's mechanics legible rather than decorative, the demo also s
 4. **A per-step caption** above the channel that narrates the step in progress in plain language, and **a minimap** of every photon's outcome (kept / discarded / errored) so the sampled detail views reconcile with the aggregate counters.
 5. **A key-derivation visual** comparing the retained-bit count with the 256-bit SHA-256 output width, while stating the entropy upper bound and the absence of a privacy-amplification security analysis.
 
+Below them, the [Challenge](#challenge-how-many-bits-will-differ) asks for a Python program that predicts the error rate of six key exchanges.
+
 Two optional experiments below the main panels extend the lesson without changing the six-step run:
 
 1. **Public post-processing:** after an accepted run, Alice announces a three-bit Hamming syndrome per seven retained bits. Bob corrects at most one error in each block. An independent public random linear 16-bit tag checks agreement (a mismatched string has tag-collision probability `2^-16`), and a second independent public Toeplitz seed extracts only a length allowed by an **assumed** pre-disclosure lower bound on `H_min(Alice's retained bits | Eve)`. The display subtracts every syndrome and tag bit and a `ceil(2 log2(1/ε))` margin, with `ε = 1/16`; a negative budget becomes zero. The assumed bound starts at zero because the simulation cannot derive it from QBER. More than one error per block can miscorrect, the tag can collide, and this is **not** a finite-key proof. No extracted output is promoted to the AES-256 message step.
 2. **Message ordering:** compare Bob confirming receipt before Alice reveals bases with a deliberately flawed schedule revealing bases first. Under the shown attack model (Eve can delay and store qubits, read bases, then forward), exhaustive enumeration of the ideal four-state intercept-resend model yields 0% induced QBER and complete sifted-bit knowledge for Eve in the flawed schedule. In the receipt-first schedule the simple full intercept-resend Eve knows half the positions with certainty, guesses correctly on 75%, and causes 25% QBER. This is a classical attack-model exercise, not an assertion that correct ordering alone proves BB84 secure.
 
 The post-processing model illustrates Renner and König, [*Universally composable privacy amplification against quantum adversaries*](https://arxiv.org/abs/quant-ph/0403133) (TCC 2005), where a public two-universal hash is analyzed with quantum side information. For a fuller extractor exercise, see [Quantum Entropy](https://systemslibrarian.github.io/crypto-lab-quantum-entropy/). The ordering exercise follows Vidick and Wehner, [*Introduction to Quantum Cryptography*](https://doi.org/10.1017/9781009026208) (2023), §8.1.2.
+
+## Challenge: How Many Bits Will Differ?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-bb84/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives | It must return |
+| --- | --- |
+| a threshold and six key exchanges, each with the share of the photons that Eve intercepts and the noise of the channel | a list of six numbers from 0 to 1: the error rate (QBER) that Alice and Bob measure in each run |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then sends 40,000 photons in each run with the same protocol code as the exhibits, and Alice and Bob compare every bit that they kept. A prediction is right when it is at most 0.02 from the measured rate and leads to the same decision, abort or go on.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | Eve picks the wrong basis half of the time, and then Bob's bit is wrong half of the time. Two flips cancel, so the noise is combined with this and not added. |
+| The starter, which answers 0 for every run | none | In every game at least two runs end with an abort. |
+| A program that uses half of Eve's share, and not a quarter | none | Every game has a run with much interception, where this is far too high. |
+| The best guess from the threshold alone | less than 1 in 1,000 | At least two runs abort and at least two do not, and every rate has to be close. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. A right formula does not lose by bad luck: 0.02 is six standard deviations of the measured rate.
+
+The rules of the game are in `src/challenge/error-rate.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `bb84-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -66,9 +91,17 @@ git clone https://github.com/systemslibrarian/crypto-lab-bb84
 cd crypto-lab-bb84
 npm install
 npm run dev      # start the dev server
-npm test         # run the protocol + crypto unit tests
+npm test         # run the Python kit, Challenge, protocol + crypto unit tests
 npm run build    # type-check and produce a production build
 ```
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 15 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
+
 
 ---
 
