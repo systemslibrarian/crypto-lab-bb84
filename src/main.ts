@@ -74,9 +74,18 @@ let eveWrongBasisSeen = 0;
 let eveInducedErrorsSeen = 0;
 
 // ── Slider labels ──────────────────────────────────────────
-slPhotons.addEventListener('input', () => { lblPhotons.textContent = slPhotons.value; });
-slNoise.addEventListener('input', () => { lblNoise.textContent = slNoise.value + '%'; });
-slThreshold.addEventListener('input', () => { lblThreshold.textContent = slThreshold.value + '%'; });
+slPhotons.addEventListener('input', () => {
+  lblPhotons.textContent = slPhotons.value;
+  retireRunOnSettingsChange();
+});
+slNoise.addEventListener('input', () => {
+  lblNoise.textContent = slNoise.value + '%';
+  retireRunOnSettingsChange();
+});
+slThreshold.addEventListener('input', () => {
+  lblThreshold.textContent = slThreshold.value + '%';
+  retireRunOnSettingsChange();
+});
 
 // Theme toggling is owned by the shared Crypto Lab header (#cl-theme-toggle),
 // which sets data-theme and persists it. No in-page toggle is needed.
@@ -838,9 +847,12 @@ async function runStep6(message: string): Promise<void> {
     return;
   }
 
+  const aliceKey = aliceAmplifiedKey;
+  const bobKey = amplifiedKey;
   try {
-    const enc = await encryptWithBB84Key(aliceAmplifiedKey, message);
-    const dec = await decryptWithBB84Key(amplifiedKey, enc.ciphertext, enc.iv);
+    const enc = await encryptWithBB84Key(aliceKey, message);
+    const dec = await decryptWithBB84Key(bobKey, enc.ciphertext, enc.iv);
+    if (amplifiedKey !== bobKey) return;
 
     setStepContent(6,
       `Message: "${escapeHtml(message)}"\n` +
@@ -854,6 +866,7 @@ async function runStep6(message: string): Promise<void> {
     );
     setStepState(6, 'done');
   } catch {
+    if (amplifiedKey !== bobKey) return;
     // Reaching here means Bob's key differs from Alice's. Say exactly why
     // instead of surfacing a raw OperationError.
     setStepContent(6,
@@ -912,6 +925,12 @@ function resetAll(): void {
   setInspector('Click a photon as it lands to read what Alice encoded on it.');
   setEveTally('');
   setCaption('Press <strong>Run Without Eve</strong> or <strong>Run With Eve</strong> to send photons down the channel.');
+}
+
+function retireRunOnSettingsChange(): void {
+  if (running || resultBanner.hidden) return;
+  resetAll();
+  setCaption('Settings changed. Run a fresh exchange to see results for these settings.');
 }
 
 // ── Wire up buttons ────────────────────────────────────────
